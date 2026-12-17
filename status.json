@@ -1,12 +1,12 @@
 {
   "running": true,
   "running_generate": 1,
-  "activity": "Render ulang Viperfish 3D CGI — frame berjalan",
-  "stage": "Frame 166/1080 · QA final belum tuntas",
+  "activity": "Render ulang Viperfish 3D CGI — frame selesai, QA berjalan",
+  "stage": "Frame 1080/1080 · QA final belum tuntas",
   "render_name": "Viperfish · 3D CGI redo",
-  "percent": 15.4,
-  "checked_label": "13:13 WIB · 17 Dec 2026",
-  "updated_at": "2026-12-17T13:13:05+07:00",
+  "percent": 100.0,
+  "checked_label": "13:23 WIB · 17 Dec 2026",
+  "updated_at": "2026-12-17T13:23:12+07:00",
   "kpi": {
     "episodes": 16,
     "aired": 14,
