@@ -1,1 +1,15 @@
-{"running": true, "running_generate": 1, "activity": "Perbaiki Kamera Mengalir Mariana", "stage": "Detail Didekatkan ke Video Asli", "render_name": "Mariana · Kamera Mengalir v2", "percent": 20, "checked_label": "17:00 WIB · 17 Dec 2026", "updated_at": "2026-12-17T17:00:39+07:00", "kpi": {"episodes": 16, "aired": 14, "queue": 28}}
+{
+  "running": true,
+  "running_generate": 1,
+  "activity": "Perbaiki Kamera Mengalir Mariana",
+  "stage": "Detail Didekatkan ke Video Asli",
+  "render_name": "Mariana · Kamera Mengalir v2",
+  "percent": 25,
+  "checked_label": "00:33 WIB · 18 Dec 2026",
+  "updated_at": "2026-12-18T00:33:17+07:00",
+  "kpi": {
+    "episodes": 16,
+    "aired": 14,
+    "queue": 28
+  }
+}
