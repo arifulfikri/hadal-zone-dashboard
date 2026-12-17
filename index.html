@@ -96,7 +96,7 @@ a{color:var(--cyan);text-decoration:none}
 const $=id=>document.getElementById(id);
 async function load(){
  try{
-  const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});
+  const r=await fetch('https://raw.githubusercontent.com/arifulfikri/hadal-zone-dashboard/main/status.json?t='+Date.now(),{cache:'no-store'});
   const s=await r.json();
   const running=!!s.running;
   $('dot').className='dot'+(running?'':' idle');
@@ -111,10 +111,10 @@ async function load(){
   $('checked').textContent=s.checked_label||'–';
   $('k-running').textContent=s.running_generate??(running?1:0);
   if(s.kpi){$('k-episodes').textContent=s.kpi.episodes;$('k-aired').textContent=s.kpi.aired;$('k-queue').textContent=s.kpi.queue;}
-  $('fresh').textContent='update otomatis tiap 5 detik';
+  $('fresh').textContent='live · update otomatis';
  }catch(e){$('fresh').textContent='status live belum terhubung';}
 }
-load();setInterval(load,5000);
+load();setInterval(load,1000);
 </script>
 </body>
 </html>
