@@ -91,6 +91,38 @@ tr:last-child td{border-bottom:none}
 .depth .track2{flex:1;height:6px;border-radius:999px;background:linear-gradient(90deg,#37e0c8,#2ea6ff,#123a6b);position:relative}
 .depth .sub{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--blue);transform:translate(-50%,-50%);transition:left .8s ease}
 @media(max-width:560px){.live-main{flex-direction:column;align-items:flex-start}.ring{width:104px;height:104px}.steps{grid-template-columns:repeat(5,1fr)}.step{font-size:10px}}
+
+@media(max-width:640px){
+ body{overflow-x:hidden}
+ .wrap{padding:18px 14px 44px}
+ header{gap:12px;padding:8px 2px 18px;flex-wrap:wrap}
+ header img{width:48px;height:48px}
+ .brand h1{font-size:21px}
+ .brand p{font-size:12px}
+ .domain{margin-left:0;font-size:12px;padding:6px 10px}
+ .kpis{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+ .kpi{padding:14px 10px;border-radius:18px}
+ .kpi b{font-size:24px}
+ .kpi span{font-size:10.5px}
+ .card{padding:20px 18px;border-radius:22px;margin-bottom:12px}
+ .card h2{font-size:16px;margin-bottom:14px}
+ .live-main{flex-direction:column;align-items:center;text-align:center;gap:14px}
+ .ring{width:112px;height:112px}
+ .live-info{width:100%}
+ .live-head{justify-content:center}
+ .activity{font-size:17px;line-height:1.4}
+ .stage{font-size:13px}
+ .meta{justify-content:center;text-align:center;font-size:12.5px}
+ .steps{gap:4px;margin-top:16px}
+ .step{font-size:10px}
+ .step i{width:30px;height:30px;margin-bottom:5px}
+ .step i svg{width:15px;height:15px}
+ .depth{font-size:11px;gap:8px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ table{font-size:13.5px}
+ td{padding:10px 6px}
+ th{padding:6px}
+}
 </style>
 </head>
 <body>

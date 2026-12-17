@@ -1,12 +1,12 @@
 {
   "running": true,
   "running_generate": 1,
-  "activity": "Memindahkan dashboard ke hosting HTTPS otomatis",
-  "stage": "GitHub Pages disiapkan, domain diarahkan ulang",
+  "activity": "Episode Frogfish — final terakit, QA belum dinyatakan tuntas",
+  "stage": "Dashboard live di domain sendiri · HTTPS www menunggu sertifikat GitHub",
   "render_name": "Frogfish · final + QA",
   "percent": 99.9,
-  "checked_label": "12:28 WIB · 17 Dec 2026",
-  "updated_at": "2026-12-17T12:28:24+07:00",
+  "checked_label": "12:32 WIB · 17 Dec 2026",
+  "updated_at": "2026-12-17T12:32:43+07:00",
   "kpi": {
     "episodes": 16,
     "aired": 14,
