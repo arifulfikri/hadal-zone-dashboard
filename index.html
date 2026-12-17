@@ -130,6 +130,12 @@ tr:last-child td{border-bottom:none}
  td{padding:10px 6px}
  th{padding:6px}
 }
+
+.kpi .ic{display:flex;justify-content:center;margin-bottom:8px;color:var(--blue)}
+.kpi .ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h2{display:flex;align-items:center;gap:9px}
+.card h2 .ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:rgba(46,166,255,.13);color:var(--blue);flex:0 0 auto}
+.card h2 .ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -141,14 +147,14 @@ tr:last-child td{border-bottom:none}
 </header>
 
 <section class="kpis">
-<div class="kpi"><b id="k-episodes">16</b><span>Episode Tercatat</span></div>
-<div class="kpi"><b id="k-aired">14</b><span>Sudah Tayang</span></div>
-<div class="kpi"><b id="k-queue">28</b><span>Antrean Topik</span></div>
-<div class="kpi live"><b id="k-running">–</b><span>Running Generate</span></div>
+<div class="kpi"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><b id="k-episodes">16</b><span>Episode Tercatat</span></div>
+<div class="kpi"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><b id="k-aired">14</b><span>Sudah Tayang</span></div>
+<div class="kpi"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg></span><b id="k-queue">28</b><span>Antrean Topik</span></div>
+<div class="kpi live"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span><b id="k-running">–</b><span>Running Generate</span></div>
 </section>
 
 <section class="card live-card">
-<h2>Live Tracking — Progress Render</h2>
+<h2><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></span>Live Tracking — Progress Render</h2>
 <div class="live-main">
 <div class="ring">
 <svg width="118" height="118" viewBox="0 0 118 118"><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ea6ff"/><stop offset="1" stop-color="#37e0c8"/></linearGradient></defs><circle class="track" cx="59" cy="59" r="50"/><circle class="prog" id="ring-prog" cx="59" cy="59" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
@@ -187,24 +193,24 @@ tr:last-child td{border-bottom:none}
 
 <div class="grid">
 <section class="card">
-<h2>Episode Terbaru Tayang</h2>
+<h2><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span>Episode Terbaru Tayang</h2>
 <div id="tbl-episodes"></div>
 </section>
 <section class="card">
-<h2>Antrean Produksi</h2>
+<h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg></span>Antrean Produksi</h2>
 <div id="tbl-queue"></div>
 </section>
 </div>
 
 <section class="card">
-<h2>Judul Siap Generate</h2>
+<h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span>Judul Siap Generate</h2>
 <div id="tbl-generate"></div>
 <div class="stage">Klik tombol Generate pada judul pilihanmu — permintaan masuk antrean dan Muse mengeksekusinya otomatis.</div>
 </section>
 
 <div class="grid">
 <section class="card">
-<h2>Target Sprint — 500 Ribu per Platform</h2>
+<h2><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Target Sprint — 500 Ribu per Platform</h2>
 <ul>
 <li>YouTube <span>checkpoint 17 Des dini hari</span></li>
 <li>Facebook <span>checkpoint 17 Des dini hari</span></li>
@@ -213,7 +219,7 @@ tr:last-child td{border-bottom:none}
 </ul>
 </section>
 <section class="card">
-<h2>Standar Episode</h2>
+<h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Standar Episode</h2>
 <ul>
 <li>Frame 0 makhluk besar + angka mustahil</li>
 <li>Bukti asli berkredit di detik awal</li>
