@@ -262,7 +262,9 @@ async function load(){
   $('checked').textContent=s.checked_label||'–';
   $('k-running').textContent=s.running_generate??(running?1:0);
   if(s.kpi){$('k-episodes').textContent=s.kpi.episodes;$('k-aired').textContent=s.kpi.aired;$('k-queue').textContent=s.kpi.queue;}
-  $('fresh').textContent='live · update otomatis';
+  const age=s.updated_at?Math.max(0,Math.round((Date.now()-new Date(s.updated_at))/1000)):null;
+  $('fresh').textContent=age===null?'live · update otomatis':age<=20?'● Live · baru saja diperbarui':age<=90?'Live · diperbarui '+age+' detik lalu':'⚠ Status mungkin stale · '+Math.round(age/60)+' menit lalu';
+  $('fresh').style.color=age!==null&&age>90?'var(--amber)':'';
  }catch(e){$('fresh').textContent='status live belum terhubung';}
 }
 
