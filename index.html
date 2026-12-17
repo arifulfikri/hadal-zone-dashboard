@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadal Zone Dashboard</title>
+<link rel="icon" href="assets/logo.jpg">
+<style>
+:root{--bg:#04101f;--panel:#0a1c33;--panel2:#0d2442;--line:#1b3a5f;--text:#eaf4ff;--muted:#8fb3d9;--blue:#2ea6ff;--cyan:#37e0c8;--amber:#ffb020;--green:#2ee06f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 50% -10%,#0d2c52,var(--bg));color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:14px;padding:10px 2px 18px}
+header img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--blue)}
+.brand h1{font-size:26px;letter-spacing:.5px}
+.brand h1 span{color:var(--blue)}
+.brand p{color:var(--muted);font-size:13px;margin-top:2px}
+.domain{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--cyan);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.kpi b{font-size:30px;display:block}
+.kpi span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.kpi.live b{color:var(--amber)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.card h2{font-size:15px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:14px}
+.live-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(46,224,111,.6);animation:pulse 1.6s infinite}
+.dot.idle{background:var(--muted);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(46,224,111,0)}100%{box-shadow:0 0 0 0 rgba(46,224,111,0)}}
+.pill{background:rgba(46,224,111,.14);color:var(--green);border:1px solid rgba(46,224,111,.4);padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.idle{background:rgba(143,179,217,.12);color:var(--muted);border-color:var(--line)}
+.activity{font-size:20px;font-weight:700;margin:12px 0 4px;line-height:1.35}
+.stage{color:var(--muted);font-size:14px;line-height:1.5}
+.bar{height:14px;background:#06182e;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:16px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:999px;transition:width .8s ease}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.meta b{color:var(--text);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ul{list-style:none}
+li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(27,58,95,.55);font-size:14px}
+li:last-child{border-bottom:none}
+li span{color:var(--muted);white-space:nowrap}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(46,166,255,.15);color:var(--blue)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding-top:8px;line-height:1.7}
+a{color:var(--cyan);text-decoration:none}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.domain{display:none}.brand h1{font-size:22px}.activity{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="assets/logo.jpg" alt="Logo Hadal Zone">
+<div class="brand"><h1>HADAL <span>ZONE</span></h1><p>@HadalZoneOfc · Deep-sea Shorts studio</p></div>
+<div class="domain">hadalzone.dpdns.org</div>
+</header>
+
+<section class="kpis">
+<div class="kpi"><b id="k-episodes">16</b><span>Episode Tercatat</span></div>
+<div class="kpi"><b id="k-aired">14</b><span>Sudah Tayang</span></div>
+<div class="kpi"><b id="k-queue">28</b><span>Antrean Topik</span></div>
+<div class="kpi live"><b id="k-running">–</b><span>Running Generate</span></div>
+</section>
+
+<section class="card">
+<h2>Live Tracking · Progress Render</h2>
+<div class="live-head"><span class="dot" id="dot"></span><span class="pill" id="pill">Memuat…</span><span class="stage" id="render-name"></span></div>
+<div class="activity" id="activity">Menghubungkan ke status live…</div>
+<div class="stage" id="stage"></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="meta"><span>Progress <b id="percent">–</b></span><span>Terakhir dicek <b id="checked">–</b></span><span id="fresh"></span></div>
+</section>
+
+<div class="grid">
+<section class="card">
+<h2>Hero Berikutnya · 09.00 WIB</h2>
+<ul>
+<li>Vampire squid <span>18 Des</span></li>
+<li>Greenland shark <span>19 Des</span></li>
+<li>Japanese spider crab <span>20 Des</span></li>
+</ul>
+</section>
+<section class="card">
+<h2>Jadwal Sprint · s.d. 20 Des</h2>
+<ul>
+<li>6 postingan / hari <span>3 platform</span></li>
+<li>Slot tayang <span>01 · 07 · 09 · 13 · 19 · 21 WIB</span></li>
+<li>Target <span>500 rb views / platform</span></li>
+</ul>
+</section>
+</div>
+
+<footer>Hadal Zone Dashboard · status live diperbarui otomatis<br>
+<a href="https://www.youtube.com/@HadalZoneOfc">YouTube</a> · <a href="https://www.facebook.com/profile.php?id=61597214833213">Facebook</a> · TikTok @HadalZoneOfc</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+async function load(){
+ try{
+  const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});
+  const s=await r.json();
+  const running=!!s.running;
+  $('dot').className='dot'+(running?'':' idle');
+  $('pill').className='pill'+(running?'':' idle');
+  $('pill').textContent=running?'● RUNNING':'IDLE';
+  $('render-name').textContent=s.render_name||'';
+  $('activity').textContent=s.activity||'—';
+  $('stage').textContent=s.stage||'';
+  const p=Math.max(0,Math.min(100,Number(s.percent)||0));
+  $('bar').style.width=p+'%';
+  $('percent').textContent=p.toLocaleString('id-ID',{maximumFractionDigits:1})+'%';
+  $('checked').textContent=s.checked_label||'–';
+  $('k-running').textContent=s.running_generate??(running?1:0);
+  if(s.kpi){$('k-episodes').textContent=s.kpi.episodes;$('k-aired').textContent=s.kpi.aired;$('k-queue').textContent=s.kpi.queue;}
+  $('fresh').textContent='update otomatis tiap 5 detik';
+ }catch(e){$('fresh').textContent='status live belum terhubung';}
+}
+load();setInterval(load,5000);
+</script>
+</body>
+</html>

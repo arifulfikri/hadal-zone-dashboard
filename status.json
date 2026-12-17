@@ -1,0 +1,15 @@
+{
+  "running": true,
+  "running_generate": 1,
+  "activity": "Memindahkan dashboard ke hosting HTTPS otomatis",
+  "stage": "GitHub Pages disiapkan, domain diarahkan ulang",
+  "render_name": "Frogfish · final + QA",
+  "percent": 99.9,
+  "checked_label": "11:59 WIB · 17 Dec 2026",
+  "updated_at": "2026-12-17T11:59:36+07:00",
+  "kpi": {
+    "episodes": 16,
+    "aired": 14,
+    "queue": 28
+  }
+}
