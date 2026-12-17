@@ -118,6 +118,12 @@ a{color:var(--cyan);text-decoration:none}
 </section>
 </div>
 
+<section class="card">
+<h2>Judul Siap Generate · Klik, Muse Langsung Eksekusi</h2>
+<ul id="gen-list"></ul>
+<div class="stage">Klik tombol Generate pada judul pilihanmu — permintaan masuk antrean dan Muse mengeksekusinya otomatis.</div>
+</section>
+
 <div class="grid">
 <section class="card">
 <h2>Target Sprint · 500 rb / Platform</h2>
@@ -165,6 +171,11 @@ async function load(){
   $('fresh').textContent='live · update otomatis';
  }catch(e){$('fresh').textContent='status live belum terhubung';}
 }
+const titles=['Mantis shrimp — punch secepat peluru','Nautilus — fosil hidup 500 juta tahun','Cuttlefish — master kamuflase','Brittle star — bintang rapuh laut dalam','Vampire squid — jubah vampir oksigen rendah','Greenland shark — hiu 392 tahun','Japanese spider crab — kaki 3,7 meter','Colossal squid — mata terbesar di Bumi','Gulper eel — mulut kantong raksasa','Humboldt squid — setan merah','Mimic octopus — peniru ulung','Lionfish — duri beracun','Stonefish — ikan paling beracun','Sperm whale — raksasa pemburu cumi','Box jellyfish — sengatan mematikan','Moray eel — rahang kedua di tenggorokan','Hermit crab — rumah pinjaman','Moon jellyfish — ubur-ubur bulan','Red king crab — raja kepiting','Sea cucumber — timun laut penyedot lumpur'];
+$('gen-list').innerHTML=titles.map(t=>{
+ const url='https://github.com/arifulfikri/hadal-zone-dashboard/issues/new?title='+encodeURIComponent('Generate: '+t)+'&body='+encodeURIComponent('Tommy memilih judul ini dari dashboard hadalzone.dpdns.org. Muse: eksekusi generate episode ini otomatis mengikuti standar Hadal Zone (hook frame 0, bukti asli berkredit, label AI, thumbnail engraving, live tracking dashboard).');
+ return '<li>'+t+' <a class="tag" target="_blank" rel="noopener" href="'+url+'">▶ GENERATE</a></li>';
+}).join('');
 load();setInterval(load,1000);
 </script>
 </body>
