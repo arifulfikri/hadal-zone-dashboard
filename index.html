@@ -44,6 +44,28 @@ li span{color:var(--muted);white-space:nowrap}
 footer{color:var(--muted);font-size:12px;text-align:center;padding-top:8px;line-height:1.7}
 a{color:var(--cyan);text-decoration:none}
 @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.domain{display:none}.brand h1{font-size:22px}.activity{font-size:18px}}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid rgba(27,58,95,.45);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.pager{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+.pager button{background:rgba(46,166,255,.12);color:var(--blue);border:1px solid rgba(46,166,255,.35);border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager span{color:var(--muted);font-size:13px}
+.view-btn{background:none;border:1px solid var(--line);color:var(--cyan);border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:600;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(2,8,18,.72);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#0a1c33;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:26px 22px 34px;width:100%;max-width:560px;max-height:82vh;overflow:auto}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:24px}}
+.sheet h3{font-size:20px;margin-bottom:8px}
+.sheet p{color:var(--muted);line-height:1.6;font-size:14.5px;margin-bottom:14px}
+.sheet .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(27,58,95,.5);font-size:14px}
+.sheet .row span{color:var(--muted)}
+.sheet .actions{display:flex;gap:10px;margin-top:20px}
+.sheet .actions a,.sheet .actions button{flex:1;text-align:center;padding:12px;border-radius:999px;font-weight:700;cursor:pointer}
+.sheet .primary{background:var(--blue);color:#02101f;text-decoration:none}
+.sheet .ghost{background:none;border:1px solid var(--line);color:var(--text)}
 </style>
 </head>
 <body>
@@ -92,35 +114,17 @@ a{color:var(--cyan);text-decoration:none}
 <div class="grid">
 <section class="card">
 <h2>Episode Terbaru Tayang</h2>
-<ul>
-<li><a href="https://youtube.com/shorts/v1OwmvWRZYI">Siphonophore — Longer Than a Blue Whale</a> <span>17 Des · hero</span></li>
-<li>Oarfish <span>17 Des · 07.00</span></li>
-<li><a href="https://youtube.com/shorts/25DbGPmE3r0">Coelacanth</a> <span>17 Des · 01.00</span></li>
-<li><a href="https://www.youtube.com/shorts/g6qiNbZStB8">Viperfish</a> <span>16 Des · 21.00</span></li>
-<li>Dumbo octopus <span>16 Des · 19.00</span></li>
-<li><a href="https://youtube.com/shorts/ooNjViDtxV0">Barreleye — Sees Through Its Own Head</a> <span>16 Des · hero</span></li>
-<li>Zombie worm <span>16 Des · 07.00</span></li>
-<li>Black dragonfish <span>16 Des · 01.00</span></li>
-</ul>
+<div id="tbl-episodes"></div>
 </section>
 <section class="card">
 <h2>Antrean Produksi</h2>
-<ul>
-<li>Frogfish <span class="tag">FINAL + QA</span></li>
-<li>Mantis shrimp <span>17 Des · 19.00</span></li>
-<li>Nautilus <span>17 Des · 21.00</span></li>
-<li>Cuttlefish <span>18 Des · 01.00</span></li>
-<li>Brittle star <span>18 Des · 07.00</span></li>
-<li>Vampire squid <span>18 Des · hero</span></li>
-<li>Colossal squid <span class="tag">RE-EDIT</span></li>
-<li>Gulper eel <span class="tag">RE-EDIT</span></li>
-</ul>
+<div id="tbl-queue"></div>
 </section>
 </div>
 
 <section class="card">
 <h2>Judul Siap Generate · Klik, Muse Langsung Eksekusi</h2>
-<ul id="gen-list"></ul>
+<div id="tbl-generate"></div>
 <div class="stage">Klik tombol Generate pada judul pilihanmu — permintaan masuk antrean dan Muse mengeksekusinya otomatis.</div>
 </section>
 
@@ -144,6 +148,18 @@ a{color:var(--cyan);text-decoration:none}
 <li>Upload original tanpa kompresi</li>
 </ul>
 </section>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeDetail()">
+<div class="sheet">
+<h3 id="d-title"></h3>
+<p id="d-desc"></p>
+<div id="d-rows"></div>
+<div class="actions">
+<a class="primary" id="d-action" target="_blank" rel="noopener" style="display:none"></a>
+<button class="ghost" onclick="closeDetail()">Tutup</button>
+</div>
+</div>
 </div>
 
 <footer>Hadal Zone Dashboard · status live diperbarui otomatis<br>
@@ -171,11 +187,61 @@ async function load(){
   $('fresh').textContent='live · update otomatis';
  }catch(e){$('fresh').textContent='status live belum terhubung';}
 }
-const titles=['Mantis shrimp — punch secepat peluru','Nautilus — fosil hidup 500 juta tahun','Cuttlefish — master kamuflase','Brittle star — bintang rapuh laut dalam','Vampire squid — jubah vampir oksigen rendah','Greenland shark — hiu 392 tahun','Japanese spider crab — kaki 3,7 meter','Colossal squid — mata terbesar di Bumi','Gulper eel — mulut kantong raksasa','Humboldt squid — setan merah','Mimic octopus — peniru ulung','Lionfish — duri beracun','Stonefish — ikan paling beracun','Sperm whale — raksasa pemburu cumi','Box jellyfish — sengatan mematikan','Moray eel — rahang kedua di tenggorokan','Hermit crab — rumah pinjaman','Moon jellyfish — ubur-ubur bulan','Red king crab — raja kepiting','Sea cucumber — timun laut penyedot lumpur'];
-$('gen-list').innerHTML=titles.map(t=>{
+
+const PAGE=5;
+const episodes=[
+ {name:'Siphonophore',info:'17 Des · hero',desc:'Longer Than a Blue Whale — koloni raksasa 119 meter, hero slot 09.00 WIB, live tiga platform.',rows:[['Status','Tayang'],['Platform','YouTube · Facebook · TikTok']],action:['Tonton di YouTube','https://youtube.com/shorts/v1OwmvWRZYI']},
+ {name:'Oarfish',info:'17 Des · 07.00',desc:'Ikan dayung panjang yang muncul dari kedalaman.',rows:[['Status','Tayang'],['Platform','YouTube · Facebook']]},
+ {name:'Coelacanth',info:'17 Des · 01.00',desc:'Fosil hidup yang dikira punah 66 juta tahun lalu.',rows:[['Status','Tayang'],['Platform','YouTube · Facebook']],action:['Tonton di YouTube','https://youtube.com/shorts/25DbGPmE3r0']},
+ {name:'Viperfish',info:'16 Des · 21.00',desc:'Predator bergigi jarum dengan lampu pancing di kepala.',rows:[['Status','Tayang'],['Platform','YouTube · Facebook · TikTok']],action:['Tonton di YouTube','https://www.youtube.com/shorts/g6qiNbZStB8']},
+ {name:'Dumbo octopus',info:'16 Des · 19.00',desc:'Episode pertama panel log ROV — gurita terdalam yang pernah terfilmkan.',rows:[['Status','Tayang'],['Platform','YouTube · Facebook · TikTok']]},
+ {name:'Barreleye',info:'16 Des · hero',desc:'This Fish Sees Through Its Own Head — mata tubular hijau di dalam kubah transparan.',rows:[['Status','Tayang'],['Platform','YouTube · TikTok']],action:['Tonton di YouTube','https://youtube.com/shorts/ooNjViDtxV0']},
+ {name:'Zombie worm',info:'16 Des · 07.00',desc:'Cacing pemakan tulang paus di dasar laut.',rows:[['Status','Tayang'],['Platform','YouTube · Facebook']]},
+ {name:'Black dragonfish',info:'16 Des · 01.00',desc:'This Fish Hunts With Invisible Red Light.',rows:[['Status','Tayang'],['Platform','YouTube · Facebook']]}
+];
+const queue=[
+ {name:'Frogfish',info:'FINAL + QA',desc:'File final selesai, tahap QA terakhir sebelum tayang.',rows:[['Status','Final + QA']]},
+ {name:'Mantis shrimp',info:'17 Des · 19.00',desc:'Slot terjadwal — dibiarkan jalan sesuai jadwal.',rows:[['Status','Terjadwal'],['Slot','19.00 WIB']]},
+ {name:'Nautilus',info:'17 Des · 21.00',desc:'Slot terjadwal — dibiarkan jalan sesuai jadwal.',rows:[['Status','Terjadwal'],['Slot','21.00 WIB']]},
+ {name:'Cuttlefish',info:'18 Des · 01.00',desc:'Antrean slot sprint.',rows:[['Status','Antrean'],['Slot','01.00 WIB']]},
+ {name:'Brittle star',info:'18 Des · 07.00',desc:'Antrean slot sprint.',rows:[['Status','Antrean'],['Slot','07.00 WIB']]},
+ {name:'Vampire squid',info:'18 Des · hero',desc:'Hero slot 09.00 WIB. TikTok ditahan karena durasi di bawah 35 detik.',rows:[['Status','Hero'],['Slot','09.00 WIB']]},
+ {name:'Colossal squid',info:'RE-EDIT',desc:'Wajib re-edit mengikuti standar terbaru sebelum tayang.',rows:[['Status','Re-edit']]},
+ {name:'Gulper eel',info:'RE-EDIT',desc:'Wajib re-edit mengikuti standar terbaru sebelum tayang.',rows:[['Status','Re-edit']]}
+];
+const titles=[
+ ['Mantis shrimp','Punch secepat peluru'],['Nautilus','Fosil hidup 500 juta tahun'],['Cuttlefish','Master kamuflase'],['Brittle star','Bintang rapuh laut dalam'],['Vampire squid','Jubah vampir oksigen rendah'],['Greenland shark','Hiu 392 tahun'],['Japanese spider crab','Kaki 3,7 meter'],['Colossal squid','Mata terbesar di Bumi'],['Gulper eel','Mulut kantong raksasa'],['Humboldt squid','Setan merah'],['Mimic octopus','Peniru ulung'],['Lionfish','Duri beracun'],['Stonefish','Ikan paling beracun'],['Sperm whale','Raksasa pemburu cumi'],['Box jellyfish','Sengatan mematikan'],['Moray eel','Rahang kedua di tenggorokan'],['Hermit crab','Rumah pinjaman'],['Moon jellyfish','Ubur-ubur bulan'],['Red king crab','Raja kepiting'],['Sea cucumber','Timun laut penyedot lumpur']
+].map(([name,hook])=>{
+ const t=name+' — '+hook;
  const url='https://github.com/arifulfikri/hadal-zone-dashboard/issues/new?title='+encodeURIComponent('Generate: '+t)+'&body='+encodeURIComponent('Tommy memilih judul ini dari dashboard hadalzone.dpdns.org. Muse: eksekusi generate episode ini otomatis mengikuti standar Hadal Zone (hook frame 0, bukti asli berkredit, label AI, thumbnail engraving, live tracking dashboard).');
- return '<li>'+t+' <a class="tag" target="_blank" rel="noopener" href="'+url+'">▶ GENERATE</a></li>';
-}).join('');
+ return {name,info:hook,desc:'Hook: '+hook+'. Klik Generate, permintaan masuk antrean dan Muse mengeksekusi otomatis mengikuti standar Hadal Zone.',rows:[['Hook',hook],['Standar','Frame 0 besar + angka mustahil'],['Bukti','Footage asli berkredit + label AI']],action:['▶ Generate sekarang',url]};
+});
+function renderTable(elId,data,cols){
+ const el=$(elId);let page=0;const pages=Math.ceil(data.length/PAGE);
+ function draw(){
+  const rows=data.slice(page*PAGE,page*PAGE+PAGE).map((d,i)=>{
+   const idx=page*PAGE+i;
+   return '<tr><td><b>'+d.name+'</b></td><td style="color:var(--muted)">'+d.info+'</td><td style="text-align:right"><button class="view-btn" data-i="'+idx+'">View</button></td></tr>';
+  }).join('');
+  el.innerHTML='<table><thead><tr><th>'+cols[0]+'</th><th>'+cols[1]+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'
+   +'<div class="pager"><button '+(page===0?'disabled':'')+' data-p="-1">‹ Prev</button><span>'+(page+1)+' / '+pages+'</span><button '+(page>=pages-1?'disabled':'')+' data-p="1">Next ›</button></div>';
+  el.querySelectorAll('.pager button').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.p);draw();});
+  el.querySelectorAll('.view-btn').forEach(b=>b.onclick=()=>openDetail(data[Number(b.dataset.i)]));
+ }
+ draw();
+}
+function openDetail(d){
+ $('d-title').textContent=d.name;
+ $('d-desc').textContent=d.desc||'';
+ $('d-rows').innerHTML=(d.rows||[]).map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+ const a=$('d-action');
+ if(d.action){a.style.display='block';a.textContent=d.action[0];a.href=d.action[1];}else{a.style.display='none';}
+ $('modal').classList.add('open');
+}
+function closeDetail(){$('modal').classList.remove('open');}
+renderTable('tbl-episodes',episodes,['Episode','Tayang']);
+renderTable('tbl-queue',queue,['Episode','Status']);
+renderTable('tbl-generate',titles,['Judul','Hook']);
 load();setInterval(load,1000);
 </script>
 </body>
