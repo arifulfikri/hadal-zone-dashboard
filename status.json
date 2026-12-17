@@ -1,15 +1,1 @@
-{
-  "running": true,
-  "running_generate": 1,
-  "activity": "Pekerjaan Hadal Zone sedang berjalan — contoh Mariana menunggu QA",
-  "stage": "Viperfish 3D paper-film di 99,9% · QA final belum tuntas",
-  "render_name": "Viperfish · 3D paper film",
-  "percent": 99.9,
-  "checked_label": "13:56 WIB · 17 Dec 2026",
-  "updated_at": "2026-12-17T13:56:36+07:00",
-  "kpi": {
-    "episodes": 16,
-    "aired": 14,
-    "queue": 28
-  }
-}
+{"running": false, "running_generate": 0, "activity": "Menunggu Arahan Tommy", "stage": "Skill Baru Dikembangkan dari Nol di Sesi Ini", "render_name": "Menunggu Arahan Tommy", "percent": 0, "checked_label": "14:11 WIB · 17 Dec 2026", "updated_at": "2026-12-17T14:11:37+07:00", "kpi": {"episodes": 16, "aired": 14, "queue": 28}}
