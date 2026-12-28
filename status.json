@@ -1,12 +1,12 @@
 {
   "running": true,
   "running_generate": 1,
-  "activity": "Render Frame Tes Greenland Shark",
-  "stage": "Blender Merender Frame Tes Episode Greenland",
-  "render_name": "Render Frame Tes Greenland Shark",
+  "activity": "Render Episode Greenland Shark",
+  "stage": "Merender Video Mekanisme Mata Greenland Shark",
+  "render_name": "Render Episode Greenland Shark",
   "percent": 25,
-  "checked_label": "19:35 WIB · 28 Dec 2026",
-  "updated_at": "2026-12-28T19:35:22+07:00",
+  "checked_label": "19:42 WIB · 28 Dec 2026",
+  "updated_at": "2026-12-28T19:42:03+07:00",
   "kpi": {
     "episodes": 16,
     "aired": 14,
