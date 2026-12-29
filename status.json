@@ -1,15 +1,1 @@
-{
-  "running": true,
-  "running_generate": 1,
-  "activity": "Render Demo Glass Squid 3D",
-  "stage": "Blender Merender Dua Bagian Demo Bergerak",
-  "render_name": "Render Demo Glass Squid 3D",
-  "percent": 31.0,
-  "checked_label": "14:12 WIB · 29 Dec 2026",
-  "updated_at": "2026-12-29T14:12:58+07:00",
-  "kpi": {
-    "episodes": 16,
-    "aired": 14,
-    "queue": 28
-  }
-}
+{"activity":"Render Demo Glass Squid 3D","checked_label":"14:16 WIB · 29 Dec 2026","kpi":{"aired":14,"episodes":16,"queue":28},"percent":3.7,"render_name":"Render Demo Glass Squid 3D","running":true,"running_generate":1,"stage":"Blender Merender Dua Bagian Demo Bergerak","updated_at":"2026-12-29T14:16:00+07:00"}
