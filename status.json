@@ -1,12 +1,12 @@
 {
   "running": true,
   "running_generate": 1,
-  "activity": "Render Episode Greenland Shark",
-  "stage": "Merender Video Mekanisme Mata Greenland Shark",
-  "render_name": "Render Episode Greenland Shark",
-  "percent": 25,
-  "checked_label": "19:42 WIB · 28 Dec 2026",
-  "updated_at": "2026-12-28T19:42:03+07:00",
+  "activity": "Render Frame Tes Glass Squid 3D",
+  "stage": "Blender Merender Frame Tes Sampel Glass Squid",
+  "render_name": "Render Frame Tes Glass Squid 3D",
+  "percent": 0,
+  "checked_label": "13:52 WIB · 29 Dec 2026",
+  "updated_at": "2026-12-29T13:52:19+07:00",
   "kpi": {
     "episodes": 16,
     "aired": 14,
